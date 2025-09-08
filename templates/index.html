@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VanishShare | Secure File Sharing</title>
+  <meta name="description" content="Share files securely with AES-256 encryption, self-destructing links, optional passwords, decoy files, and QR sharing." />
+  <meta name="keywords" content="secure file sharing, encrypted files, AES-256, self-destructing links, password protected files, privacy, QR share" />
+  <meta name="author" content="VanishShare" />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#a855f7" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="canonical" href="{{ url_for('index', _external=True) }}" />
+  <meta property="og:title" content="VanishShare | Secure File Sharing" />
+  <meta property="og:description" content="Share files securely with AES-256 encryption, self-destructing links, optional passwords, decoy files, and QR sharing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ url_for('index', _external=True) }}" />
+  <meta property="og:image" content="{{ url_for('static', filename='Images/AES-Encryption-Concept.webp', _external=True) }}" />
+  <meta property="og:site_name" content="VanishShare" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VanishShare | Secure File Sharing" />
+  <meta name="twitter:description" content="Share files securely with AES-256 encryption, self-destructing links, optional passwords, decoy files, and QR sharing." />
+  <meta name="twitter:image" content="{{ url_for('static', filename='Images/AES-Encryption-Concept.webp', _external=True) }}" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50:'#faf5ff',100:'#f3e8ff',200:'#e9d5ff',300:'#d8b4fe',400:'#c084fc',500:'#a855f7',600:'#9333ea',700:'#7e22ce',800:'#6b21a8',900:'#581c87' }
+          },
+          fontFamily: { sans: ['Inter','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+  <style>
+    .glow { box-shadow: 0 0 15px rgba(168,85,247,.5); }
+    .gradient-text { background: linear-gradient(90deg,#a855f7 0%,#9333ea 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .file-upload { border: 2px dashed rgba(168,85,247,.3); transition: all .3s ease; }
+    .file-upload:hover { border-color:#a855f7; background: rgba(168,85,247,.05); }
+    .dark .file-upload { border-color: rgba(168,85,247,.2); }
+    .dark .file-upload:hover { border-color:#a855f7; background: rgba(168,85,247,.1); }
+    .hero-gradient { background: linear-gradient(135deg, rgba(168,85,247,.1) 0%, rgba(93,28,141,.1) 100%); }
+    .hero-image { filter: drop-shadow(0 20px 30px rgba(168,85,247,.3)); }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04); }
+  </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+  <div id="vanta-bg" class="fixed inset-0 -z-10 opacity-20 dark:opacity-10"></div>
+
+  <!-- Navbar -->
+  <nav class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 flex items-center">
+            <i data-feather="lock" class="text-primary-600 dark:text-primary-400 h-6 w-6"></i>
+            <a href="{{ url_for('index') }}" class="ml-2 text-xl font-bold gradient-text">VanishShare</a>
+          </div>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+            <i data-feather="moon" class="hidden dark:block text-primary-500"></i>
+            <i data-feather="sun" class="dark:hidden text-yellow-500"></i>
+          </button>
+          <a href="#features" class="px-3 py-2 rounded-md text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Features</a> </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-gradient">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="text-center lg:text-left" data-aos="fade-right">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+            <span class="gradient-text">Secure</span> File Sharing <br>for the Privacy-Conscious
+          </h1>
+          <p class="text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl">
+            Share sensitive files with confidence using military-grade encryption, self-destructing links, and advanced privacy features. Your data disappears after use—no traces left behind.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <a href="#upload" class="px-8 py-3 rounded-lg text-white bg-gradient-to-r from-primary-600 to-purple-700 hover:from-primary-700 hover:to-purple-800 font-medium shadow-lg transition-all transform hover:scale-105 glow">Start Sharing Securely</a>
+            <a href="#how-it-works" class="px-8 py-3 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 font-medium transition-colors flex items-center justify-center">
+              <i data-feather="play-circle" class="mr-2"></i> See How It Works
+            </a>
+          </div>
+          <div class="mt-8 flex flex-wrap justify-center lg:justify-start gap-4">
+            <div class="flex items-center"><i data-feather="check-circle" class="text-green-500 mr-2"></i><span class="text-sm">End-to-End Encryption</span></div>
+            <div class="flex items-center"><i data-feather="check-circle" class="text-green-500 mr-2"></i><span class="text-sm">No Account Required</span></div>
+            <div class="flex items-center"><i data-feather="check-circle" class="text-green-500 mr-2"></i><span class="text-sm">Zero Tracking</span></div>
+          </div>
+        </div>
+        <div class="relative" data-aos="fade-left" data-aos-delay="200">
+          <div class="hero-image relative z-10">
+            <img src="static\Images\digital-security4.png" alt="Secure File Sharing" class="rounded-xl w-full">
+          </div>
+          <div class="absolute -inset-4 bg-gradient-to-r from-primary-500 to-purple-600 rounded-xl opacity-20 blur-xl -z-10"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upload Section -->
+  <section id="upload" class="py-20 bg-gray-50 dark:bg-gray-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10" data-aos="fade-up">
+        <span class="text-primary-600 dark:text-primary-400 font-semibold">START HERE</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">Upload a File</h2>
+        <p class="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">Set optional password, expiration, and decoy, then share the generated link.</p>
+      </div>
+
+      {% if error %}
+      <div class="mb-6 max-w-3xl mx-auto p-4 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300" data-aos="fade-up">{{ error }}</div>
+      {% endif %}
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8" data-aos="fade-up" data-aos-delay="100">
+        <!-- Form Card -->
+        <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl shadow p-6">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xl font-bold">Upload securely</h3>
+            <span class="inline-flex items-center text-xs px-2 py-1 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300">
+              <i data-feather="info" class="w-3 h-3 mr-1"></i> Max 200 MB
+            </span>
+          </div>
+
+          <form id="uploadForm" action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
+            <div id="clientError" class="hidden p-3 rounded-md bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm"></div>
+
+            <!-- Drag & Drop Zone -->
+            <div id="dropZone" class="file-upload rounded-lg p-10 text-center">
+              <div class="flex flex-col items-center">
+                <i data-feather="upload-cloud" class="w-10 h-10 text-primary-600 mb-2"></i>
+                <p class="text-sm text-gray-600 dark:text-gray-300"><span class="font-semibold">Drag & drop</span> your file here</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">or</p>
+                <label class="inline-flex items-center px-4 py-2.5 rounded-md text-white bg-primary-600 hover:bg-primary-700 cursor-pointer">
+                  <i data-feather="folder" class="w-4 h-4 mr-2"></i>
+                  Browse files
+                  <input id="fileInput" type="file" name="file" required class="hidden" />
+                </label>
+                <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">Allowed up to 200 MB per file.</p>
+                <div id="fileDetails" class="hidden mt-4 text-sm bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-700 rounded-md p-3 w-full max-w-md mx-auto text-left">
+                  <div class="flex items-center justify-between">
+                    <span class="font-medium">Selected:</span>
+                    <button type="button" id="clearFile" class="text-xs text-gray-500 hover:text-red-600">Clear</button>
+                  </div>
+                  <div class="mt-1 text-gray-600 dark:text-gray-300"><span id="fileName"></span> • <span id="fileSize"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-medium mb-2">Password (optional)</label>
+                <div class="relative">
+                  <i data-feather="lock" class="w-4 h-4 text-gray-400 absolute left-3 top-2.5"></i>
+                  <input type="password" name="password" placeholder="Leave empty for no password" class="pl-9 block w-full text-sm border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-gray-50 dark:bg-gray-700 focus:outline-none" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Expire after (hours)</label>
+                <div class="flex items-center gap-3">
+                  <input id="expireHours" type="number" name="expire_hours" min="1" max="24" value="1" class="block w-24 text-sm border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-gray-50 dark:bg-gray-700 focus:outline-none" />
+                  <input id="expireRange" type="range" min="1" max="24" value="1" class="flex-1">
+                </div>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Choose from 1 to 24 hours.</p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Decoy file (optional)</label>
+                <input id="decoyInput" type="file" name="decoy_file" class="block w-full text-sm border border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer bg-gray-50 dark:bg-gray-700 focus:outline-none" />
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Wrong passwords will receive this decoy if provided.</p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Max wrong attempts (optional)</label>
+                <div class="relative">
+                  <i data-feather="shield-off" class="w-4 h-4 text-gray-400 absolute left-3 top-2.5"></i>
+                  <input type="number" name="max_attempts" min="1" max="10" placeholder="e.g. 3" class="pl-9 block w-full md:w-32 text-sm border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-gray-50 dark:bg-gray-700 focus:outline-none" />
+                </div>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">If exceeded, the link expires and files are deleted.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button type="submit" class="inline-flex items-center px-5 py-2.5 rounded-md text-white bg-gradient-to-r from-primary-600 to-purple-700 hover:from-primary-700 hover:to-purple-800 shadow-lg transition-all">
+                Generate
+              </button>
+              <p class="text-xs text-gray-500">Max 200 MB</p>
+            </div>
+          </form>
+
+          {% if link %}
+          <div id="share" class="mt-8 bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-700 rounded-lg p-6">
+            <h4 class="text-lg font-semibold mb-3">Share link</h4>
+            <div class="flex gap-2 flex-wrap">
+              <input id="shareLink" type="text" readonly value="{{ link }}" class="flex-1 min-w-[240px] border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-white dark:bg-gray-700" />
+              <button type="button" class="px-4 py-2 rounded-md bg-gray-900 text-white hover:bg-black dark:bg-gray-700 dark:hover:bg-gray-600" onclick="copyShareLink()">
+                <i data-feather="copy" class="w-4 h-4 inline mr-1"></i> Copy
+              </button>
+              <button type="button" class="px-4 py-2 rounded-md bg-primary-600 text-white hover:bg-primary-700" onclick="toggleShareQR()">
+                <i data-feather="grid" class="w-4 h-4 inline mr-1"></i> QR
+              </button>
+            </div>
+            <div id="qrArea" class="hidden mt-4 border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-800">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm text-gray-600 dark:text-gray-300">Scan to open</span>
+                <button type="button" class="text-xs px-3 py-1 rounded-md bg-gray-900 text-white hover:bg-black dark:bg-gray-700 dark:hover:bg-gray-600" onclick="downloadShareQR()">
+                  <i data-feather="download" class="w-3 h-3 inline mr-1"></i> Download PNG
+                </button>
+              </div>
+              <div class="flex justify-center">
+                <div id="qrcode" class="p-2 bg-white rounded"></div>
+              </div>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">Send this link to allow others to view and download the file.</p>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Side Info -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow p-6 space-y-4">
+          <h3 class="text-lg font-semibold">Why VanishShare?</h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start"><i data-feather="shield" class="w-4 h-4 text-primary-600 mt-0.5 mr-2"></i><span>Optional password protection and self-destructing links.</span></li>
+            <li class="flex items-start"><i data-feather="clock" class="w-4 h-4 text-primary-600 mt-0.5 mr-2"></i><span>Set link expiry to control file lifetime.</span></li>
+            <li class="flex items-start"><i data-feather="eye-off" class="w-4 h-4 text-primary-600 mt-0.5 mr-2"></i><span>Serve a decoy on wrong passwords to mislead attackers.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="py-20 bg-gray-50 dark:bg-gray-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <span class="text-primary-600 dark:text-primary-400 font-semibold">SECURE SHARING</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-4">How VanishShare Protects Your Files</h2>
+        <p class="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">Our multi-layered security approach ensures your files remain confidential and disappear after use</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg feature-card transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+          <div class="w-14 h-14 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center mb-6"><span class="text-primary-600 dark:text-primary-400 font-bold text-xl">1</span></div>
+          <h3 class="text-xl font-bold mb-3">Upload with Encryption</h3>
+          <p class="text-gray-600 dark:text-gray-400 mb-4">Files are encrypted with AES-256 before leaving your device. Not even we can access your content.</p>
+          <div class="flex items-center text-sm text-primary-600 dark:text-primary-400"><i data-feather="arrow-right" class="w-4 h-4 mr-2"></i><span>Learn about encryption</span></div>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg feature-card transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+          <div class="w-14 h-14 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center mb-6"><span class="text-primary-600 dark:text-primary-400 font-bold text-xl">2</span></div>
+          <h3 class="text-xl font-bold mb-3">Set Expiration & Controls</h3>
+          <p class="text-gray-600 dark:text-gray-400 mb-4">Choose when files expire, add password protection, or set download limits. You're in full control.</p>
+          <div class="flex items-center text-sm text-primary-600 dark:text-primary-400"><i data-feather="arrow-right" class="w-4 h-4 mr-2"></i><span>See security options</span></div>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg feature-card transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+          <div class="w-14 h-14 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center mb-6"><span class="text-primary-600 dark:text-primary-400 font-bold text-xl">3</span></div>
+          <h3 class="text-xl font-bold mb-3">Share & Auto-Destruct</h3>
+          <p class="text-gray-600 dark:text-gray-400 mb-4">Share via secure link. Files automatically delete after expiration or download—no recovery possible.</p>
+          <div class="flex items-center text-sm text-primary-600 dark:text-primary-400"><i data-feather="arrow-right" class="w-4 h-4 mr-2"></i><span>Try it now</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section (condensed from example) -->
+  <section id="features" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <span class="text-primary-600 dark:text-primary-400 font-semibold">WHY CHOOSE US</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-4">Enterprise Security Made Simple</h2>
+        <p class="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">Powerful privacy features without the complexity—perfect for businesses and individuals alike</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+        <div class="order-2 lg:order-1" data-aos="fade-right"><img src="static\Images\AES-Encryption-Concept.webp" alt="Secure Encryption" class="rounded-xl shadow-xl w-full"></div>
+        <div class="order-1 lg:order-2" data-aos="fade-left">
+          <div class="flex items-center mb-4"><div class="bg-primary-100 dark:bg-primary-900/30 p-2 rounded-full mr-4"><i data-feather="shield" class="text-primary-600 dark:text-primary-400"></i></div><h3 class="text-2xl font-bold">Military-Grade Protection</h3></div>
+          <p class="text-gray-600 dark:text-gray-400 mb-6">Every file is encrypted with AES-256 before upload and remains encrypted until the moment of download. Our zero-knowledge architecture means only you hold the keys.</p>
+          <ul class="space-y-3">
+            <li class="flex items-start"><i data-feather="check" class="text-green-500 mr-3 mt-0.5 flex-shrink-0"></i><span>End-to-end encryption with client-side key generation</span></li>
+            <li class="flex items-start"><i data-feather="check" class="text-green-500 mr-3 mt-0.5 flex-shrink-0"></i><span>Secure file transfer with TLS 1.3 encryption</span></li>
+            <li class="flex items-start"><i data-feather="check" class="text-green-500 mr-3 mt-0.5 flex-shrink-0"></i><span>Automatic file shredding after expiration</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+        <div class="order-1" data-aos="fade-right">
+          <div class="flex items-center mb-4"><div class="bg-primary-100 dark:bg-primary-900/30 p-2 rounded-full mr-4"><i data-feather="clock" class="text-primary-600 dark:text-primary-400"></i></div><h3 class="text-2xl font-bold">Self-Destructing Files</h3></div>
+          <p class="text-gray-600 dark:text-gray-400 mb-6">Set expiration times from 1 to 24 hours. Files automatically delete when time expires or after being downloaded—whichever comes first.</p>
+          <ul class="space-y-3">
+            <li class="flex items-start"><i data-feather="check" class="text-green-500 mr-3 mt-0.5 flex-shrink-0"></i><span>Flexible expiration options (time-based or download-based)</span></li>
+            <li class="flex items-start"><i data-feather="check" class="text-green-500 mr-3 mt-0.5 flex-shrink-0"></i><span>Real-time deletion confirmation</span></li>
+            <li class="flex items-start"><i data-feather="check" class="text-green-500 mr-3 mt-0.5 flex-shrink-0"></i><span>Automatic email notifications when files are accessed</span></li>
+          </ul>
+        </div>
+        <div class="order-2" data-aos="fade-left"><img src="static\Images\EB29A228AD9546F3B16ADFE2DB7F25F0.ashx" alt="Self Destructing Files" class="rounded-xl shadow-xl w-full"></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="order-2 lg:order-1" data-aos="fade-right"><img src="static\Images\1266The-Impact-of-AI-on-Cybersecurity2(1).jpg" alt="Decoy Files" class="rounded-xl shadow-xl w-full"></div>
+        <div class="order-1 lg:order-2" data-aos="fade-left">
+          <div class="flex items-center mb-4"><div class="bg-primary-100 dark:bg-primary-900/30 p-2 rounded-full mr-4"><i data-feather="eye-off" class="text-primary-600 dark:text-primary-400"></i></div><h3 class="text-2xl font-bold">Advanced Privacy Features</h3></div>
+          <p class="text-gray-600 dark:text-gray-400 mb-6">Go beyond basic security with features designed to protect against sophisticated threats and unauthorized access attempts.</p>
+          <ul class="space-y-3">
+            <li class="flex items-start"><i data-feather="check" class="text-green-500 mr-3 mt-0.5 flex-shrink-0"></i><span>Decoy files that display when wrong passwords are entered</span></li>
+            <li class="flex items-start"><i data-feather="check" class="text-green-500 mr-3 mt-0.5 flex-shrink-0"></i><span>Download attempt limits to prevent brute force attacks</span></li>
+            <li class="flex items-start"><i data-feather="check" class="text-green-500 mr-3 mt-0.5 flex-shrink-0"></i><span>IP address restrictions for geographic control</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-gradient-to-r from-primary-600 to-purple-700 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6" data-aos="fade-up">Ready to Share Files Securely?</h2>
+      <p class="text-lg opacity-90 mb-8 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">Join thousands of businesses and individuals who trust VanishShare for their sensitive file transfers.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="200">
+        <a href="#upload" class="px-8 py-3 rounded-lg bg-white text-primary-700 hover:bg-gray-100 font-medium shadow-lg transition-all transform hover:scale-105">Get Started for Free</a>
+        <a href="#features" class="px-8 py-3 rounded-lg border border-white text-white hover:bg-white/10 font-medium transition-colors">See Features</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+    <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
+        <div class="col-span-2">
+          <div class="flex items-center mb-4"><i data-feather="lock" class="text-primary-600 dark:text-primary-400 h-5 w-5"></i><span class="ml-2 text-xl font-semibold gradient-text">VanishShare</span></div>
+          <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Secure file sharing with military-grade encryption and self-destructing links. Your privacy is our priority.</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400"><i data-feather="twitter"></i></a>
+            <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400"><i data-feather="github"></i></a>
+            <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400"><i data-feather="linkedin"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">Product</h3>
+          <ul class="space-y-2">
+            <li><a href="#features" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Features</a></li>
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Pricing</a></li>
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">API</a></li>
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Integrations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">Resources</h3>
+          <ul class="space-y-2">
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Documentation</a></li>
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Guides</a></li>
+            <li><a href="#features" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Blog</a></li>
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">Company</h3>
+          <ul class="space-y-2">
+            <li><a href="#about" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">About</a></li>
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Careers</a></li>
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Privacy</a></li>
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-sm text-gray-500 dark:text-gray-400">© 2025 VanishShare. All rights reserved.</p>
+        <div class="mt-4 md:mt-0">
+          <button id="theme-toggle-footer" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+            <i data-feather="moon" class="hidden dark:block text-primary-500"></i>
+            <i data-feather="sun" class="dark:hidden text-yellow-500"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Initialize animations
+    if (window.AOS) {
+      AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+    }
+
+    // Initialize Vanta.js background
+    if (window.VANTA) {
+      VANTA.GLOBE({
+        el: "#vanta-bg",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        scaleMobile: 1.00,
+        color: "#a855f7",
+        backgroundColor: "transparent",
+        size: 0.8
+      });
+    }
+
+    // Theme toggle (persisting to localStorage under 'color-theme')
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeToggleFooter = document.getElementById('theme-toggle-footer');
+    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    function toggleTheme() {
+      if (localStorage.getItem('color-theme')) {
+        if (localStorage.getItem('color-theme') === 'light') {
+          document.documentElement.classList.add('dark');
+          localStorage.setItem('color-theme', 'dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+          localStorage.setItem('color-theme', 'light');
+        }
+      } else {
+        if (document.documentElement.classList.contains('dark')) {
+          document.documentElement.classList.remove('dark');
+          localStorage.setItem('color-theme', 'light');
+        } else {
+          document.documentElement.classList.add('dark');
+          localStorage.setItem('color-theme', 'dark');
+        }
+      }
+    }
+    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && prefersDarkScheme.matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    themeToggle?.addEventListener('click', toggleTheme);
+    themeToggleFooter?.addEventListener('click', toggleTheme);
+
+    // Replace icons
+    if (window.feather) feather.replace();
+
+    // Upload interactions
+    const MAX_SIZE = 200 * 1024 * 1024; // 200 MB
+    const form = document.getElementById('uploadForm');
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const clientError = document.getElementById('clientError');
+    const fileDetails = document.getElementById('fileDetails');
+    const fileNameEl = document.getElementById('fileName');
+    const fileSizeEl = document.getElementById('fileSize');
+    const clearFileBtn = document.getElementById('clearFile');
+
+    function humanSize(bytes){
+      const units=['B','KB','MB','GB']; let s=bytes; let i=0; while(s>=1024&&i<units.length-1){s/=1024;i++;} return `${s.toFixed(2)} ${units[i]}`;
+    }
+    function showError(msg){ clientError.textContent = msg; clientError.classList.remove('hidden'); }
+    function hideError(){ clientError.classList.add('hidden'); clientError.textContent=''; }
+    function updateDetails(f){
+      if(!f){ fileDetails.classList.add('hidden'); return; }
+      fileNameEl.textContent = f.name;
+      fileSizeEl.textContent = humanSize(f.size);
+      fileDetails.classList.remove('hidden');
+    }
+
+    dropZone.addEventListener('dragover', (e)=>{ e.preventDefault(); dropZone.classList.add('bg-primary-50','dark:bg-primary-900/10'); });
+    dropZone.addEventListener('dragleave', ()=>{ dropZone.classList.remove('bg-primary-50','dark:bg-primary-900/10'); });
+    dropZone.addEventListener('drop', (e)=>{
+      e.preventDefault(); dropZone.classList.remove('bg-primary-50','dark:bg-primary-900/10'); hideError();
+      const files = e.dataTransfer.files; if(!files || !files.length) return;
+      const f = files[0];
+      if (f.size > MAX_SIZE) { showError('File exceeds 200 MB limit. Please choose a smaller file.'); return; }
+      fileInput.files = files; updateDetails(f);
+    });
+
+    fileInput.addEventListener('change', ()=>{
+      hideError(); const f = fileInput.files[0]; if(!f) { updateDetails(null); return; }
+      if (f.size > MAX_SIZE) { showError('File exceeds 200 MB limit. Please choose a smaller file.'); fileInput.value=''; updateDetails(null); return; }
+      updateDetails(f);
+    });
+
+    clearFileBtn.addEventListener('click', ()=>{ fileInput.value=''; updateDetails(null); hideError(); });
+
+    form.addEventListener('submit', (e)=>{
+      hideError(); const f = fileInput.files[0]; if(!f){ showError('Please select a file.'); e.preventDefault(); return; }
+      if (f.size > MAX_SIZE){ showError('File exceeds 200 MB limit.'); e.preventDefault(); }
+    });
+
+    // Sync range and number for expire hours
+    const expireNumber = document.getElementById('expireHours');
+    const expireRange = document.getElementById('expireRange');
+    expireRange.addEventListener('input', ()=>{ expireNumber.value = expireRange.value; });
+    expireNumber.addEventListener('input', ()=>{ const v=Math.max(1,Math.min(24, Number(expireNumber.value)||1)); expireNumber.value=v; expireRange.value=v; });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  {% if qr %}<script>window.qrLink = "{{ qr }}";</script>{% endif %}
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

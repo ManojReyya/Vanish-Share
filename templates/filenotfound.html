@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VanishShare | File Not Found</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="description" content="This link is no longer available. Files on VanishShare expire or self-destruct for your privacy." />
+  <meta name="author" content="VanishShare" />
+  <meta name="theme-color" content="#a855f7" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="canonical" href="{{ request.url }}" />
+  <meta property="og:title" content="VanishShare | File Not Found" />
+  <meta property="og:description" content="This link is no longer available. Files on VanishShare expire or self-destruct for your privacy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ request.url }}" />
+  <meta property="og:site_name" content="VanishShare" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="VanishShare | File Not Found" />
+  <meta name="twitter:description" content="This link is no longer available. Files on VanishShare expire or self-destruct for your privacy." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { 
+        extend: { 
+          colors: { 
+            primary: {
+              50:'#faf5ff',
+              100:'#f3e8ff',
+              200:'#e9d5ff',
+              300:'#d8b4fe',
+              400:'#c084fc',
+              500:'#a855f7',
+              600:'#9333ea',
+              700:'#7e22ce',
+              800:'#6b21a8',
+              900:'#581c87'
+            } 
+          }, 
+          fontFamily: {
+            sans:['Inter','sans-serif']
+          } 
+        } 
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 min-h-screen">
+  
+  <!-- Navbar -->
+  <nav class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 flex items-center">
+            <i data-feather="lock" class="text-primary-600 dark:text-primary-400 h-6 w-6"></i>
+            <a href="{{ url_for('index') }}" class="ml-2 text-xl font-bold gradient-text">VanishShare</a>
+          </div>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+            <i data-feather="moon" class="hidden dark:block text-primary-500"></i>
+            <i data-feather="sun" class="dark:hidden text-yellow-500"></i>
+          </button>
+       </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="text-center mb-12" data-aos="fade-up">
+      <div class="inline-block p-4 mb-6 rounded-full bg-primary-100 dark:bg-primary-900/30">
+        <i data-feather="alert-circle" class="w-12 h-12 text-primary-600 dark:text-primary-400"></i>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-purple-600 mb-4">
+        File Vanished
+      </h1>
+      <p class="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+        This file has disappeared into the digital void
+      </p>
+    </div>
+
+    <section class="bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+      <div class="p-8">
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 p-3 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400">
+            <i data-feather="alert-triangle" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold">File Unavailable</h3>
+            <p class="text-gray-600 dark:text-gray-300 mt-1">
+              The file you're looking for has either expired, been deleted, or reached its download limit.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-700 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800/50 dark:to-gray-800">
+            <div class="flex items-center mb-4">
+              <div class="p-2 rounded-md bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 mr-3">
+                <i data-feather="clock"></i>
+              </div>
+              <h4 class="font-medium">Temporary Files</h4>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400">
+              All files shared through VanishShare are temporary by design and automatically delete after expiration.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-lg border border-gray-200 dark:border-gray-700 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800/50 dark:to-gray-800">
+            <div class="flex items-center mb-4">
+              <div class="p-2 rounded-md bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 mr-3">
+                <i data-feather="shield"></i>
+              </div>
+              <h4 class="font-medium">Security First</h4>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400">
+              For your security, files cannot be recovered once they've expired or been deleted.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+          <a href="{{ url_for('index') }}" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all transform hover:-translate-y-0.5">
+            <i data-feather="upload" class="w-5 h-5 mr-2"></i>
+            Share New File
+          </a>
+          <a href="{{ url_for('index') }}" class="inline-flex items-center justify-center px-6 py-3 border border-gray-300 dark:border-gray-600 text-base font-medium rounded-md shadow-sm text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-all">
+            <i data-feather="help-circle" class="w-5 h-5 mr-2"></i>
+            Learn More
+          </a>
+        </div>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-20">
+    <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
+        <div class="col-span-2">
+          <div class="flex items-center mb-4">
+            <i data-feather="lock" class="text-primary-600 dark:text-primary-400 h-5 w-5"></i>
+            <span class="ml-2 text-xl font-semibold gradient-text">VanishShare</span>
+          </div>
+          <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Secure file sharing with military-grade encryption and self-destructing links. Your privacy is our priority.</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400"><i data-feather="twitter"></i></a>
+            <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400"><i data-feather="github"></i></a>
+            <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400"><i data-feather="linkedin"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">Product</h3>
+          <ul class="space-y-2">
+            <li><a href="#features" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Features</a></li>
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Pricing</a></li>
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">API</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">Resources</h3>
+          <ul class="space-y-2">
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Documentation</a></li>
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Blog</a></li>
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">Company</h3>
+          <ul class="space-y-2">
+            <li><a href="#about" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">About</a></li>
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Privacy</a></li>
+            <li><a href="#upload" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-sm text-gray-500 dark:text-gray-400">© 2025 VanishShare. All rights reserved.</p>
+        <div class="mt-4 md:mt-0">
+          <button id="theme-toggle-footer" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+            <i data-feather="moon" class="hidden dark:block text-primary-500"></i>
+            <i data-feather="sun" class="dark:hidden text-yellow-500"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 600,
+      once: true
+    });
+    
+    const root = document.documentElement;
+    const pref = localStorage.getItem('theme');
+    if (pref === 'dark' || (!pref && window.matchMedia('(prefers-color-scheme: dark)').matches)) root.classList.add('dark');
+    
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      root.classList.toggle('dark');
+      localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+    });
+    
+    document.getElementById('theme-toggle-footer')?.addEventListener('click', () => {
+      root.classList.toggle('dark');
+      localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+    });
+    
+    window.addEventListener('DOMContentLoaded', () => { 
+      if (window.feather) feather.replace(); 
+    });
+  </script>
+</body>
+</html>
